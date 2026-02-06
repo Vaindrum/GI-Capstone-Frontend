@@ -20,24 +20,42 @@ export default function FiltersBar({
   onBorrowerChange,
 }: Props) {
   return (
-    <Stack direction="row" spacing={2}>
+    <Stack direction="row" spacing={3}>
       <Autocomplete
         options={["ALL", ...bdcs]}
         value={bdc}
-        sx={{ width: 300 }}
+        sx={{ width: 320 }}
         onChange={(_, v) => onBdcChange(v || "ALL")}
         renderInput={(params) => (
-          <TextField {...params} label="BDC Name" />
+          <TextField 
+            {...params} 
+            label="BDC Name" 
+            size="small"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                bgcolor: 'background.default',
+              },
+            }}
+          />
         )}
       />
 
       <Autocomplete
         options={["ALL", ...borrowers]}
         value={borrower}
-        sx={{ width: 300 }}
+        sx={{ width: 320 }}
         onChange={(_, v) => onBorrowerChange(v || "ALL")}
         renderInput={(params) => (
-          <TextField {...params} label="Borrower" />
+          <TextField 
+            {...params} 
+            label="Borrower" 
+            size="small"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                bgcolor: 'background.default',
+              },
+            }}
+          />
         )}
       />
     </Stack>

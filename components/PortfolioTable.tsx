@@ -11,7 +11,13 @@ import {
 } from "@mui/material";
 import { PortfolioRecord } from "@/lib/api";
 
-export default function PortfolioTable({ rows }: { rows: PortfolioRecord[] }) {
+type PortfolioTableProps = {
+  rows: PortfolioRecord[];
+  onBdcClick?: (bdc: string) => void;
+  onBorrowerClick?: (borrower: string) => void;
+};
+
+export default function PortfolioTable({ rows, onBdcClick, onBorrowerClick }: PortfolioTableProps) {
   return (
     <Box sx={{ overflowX: "auto" }}>
       <Table stickyHeader size="small">
@@ -29,24 +35,61 @@ export default function PortfolioTable({ rows }: { rows: PortfolioRecord[] }) {
               "Investment Date",
               "Maturity Date",
             ].map((h) => (
-              <TableCell key={h}>{h}</TableCell>
+              <TableCell key={h} sx={{ py: 2.5 }}>{h}</TableCell>
             ))}
           </TableRow>
         </TableHead>
 
         <TableBody>
           {rows.map((r, i) => (
-            <TableRow key={i}>
-              <TableCell>{r.bdcName}</TableCell>
-              <TableCell>{r.borrowerName}</TableCell>
-              <TableCell>{r.coBorrower}</TableCell>
-              <TableCell>{r.description}</TableCell>
-              <TableCell>{r.sector}</TableCell>
-              <TableCell>{r.instrumentType}</TableCell>
-              <TableCell>{r.instrumentDesc}</TableCell>
-              <TableCell>{r.dealSize}</TableCell>
-              <TableCell>{r.investDate}</TableCell>
-              <TableCell>{r.maturityDate}</TableCell>
+            <TableRow 
+              key={i}
+              sx={{
+                '&:hover': {
+                  bgcolor: 'info.light',
+                },
+                '&:last-child td': {
+                  borderBottom: 0,
+                },
+              }}
+            >
+              <TableCell 
+                sx={{ 
+                  py: 2.5, 
+                  fontWeight: 600, 
+                  color: 'primary.main',
+                  cursor: 'pointer',
+                  '&:hover': {
+                    color: 'secondary.main',
+                    // textDecoration: 'underline'
+                  }
+                }}
+                onClick={() => onBdcClick?.(r.bdc)}
+              >
+                {r.bdcName}
+              </TableCell>
+              <TableCell 
+                sx={{ 
+                  py: 2.5, 
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  '&:hover': {
+                    color: 'primary.main',
+                    // textDecoration: 'underline'
+                  }
+                }}
+                onClick={() => onBorrowerClick?.(r.borrower)}
+              >
+                {r.borrowerName}
+              </TableCell>
+              <TableCell sx={{ py: 2.5, color: 'text.secondary' }}>{r.coBorrower}</TableCell>
+              <TableCell sx={{ py: 2.5, maxWidth: 300 }}>{r.description}</TableCell>
+                <TableCell sx={{ py: 2.5, fontWeight: 500 }}>{r.sector}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.instrumentType}</TableCell>
+              <TableCell sx={{ py: 2.5, color: 'text.secondary', fontSize: '0.813rem' }}>{r.instrumentDesc}</TableCell>
+              <TableCell sx={{ py: 2.5, fontWeight: 600, color: 'secondary.main' }}>{r.dealSize}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.investDate}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.maturityDate}</TableCell>
             </TableRow>
           ))}
         </TableBody>

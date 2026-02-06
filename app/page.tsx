@@ -5,6 +5,10 @@ import { Container, Typography, Box, CircularProgress } from "@mui/material";
 import FiltersBar from "@/components/FiltersBar";
 import PortfolioTable from "@/components/PortfolioTable";
 import { fetchPortfolio, fetchOptions, PortfolioRecord } from "@/lib/api";
+import { Button, Stack } from "@mui/material";
+import DownloadIcon from "@mui/icons-material/Download";
+import { exportPortfolioToExcel } from "@/lib/exportExcel";
+
 
 export default function DashboardPage() {
   const [bdc, setBdc] = useState("ALL");
@@ -17,6 +21,7 @@ export default function DashboardPage() {
   // Fetch filter options on mount
   useEffect(() => {
     fetchOptions().then((options) => {
+      console.log('Fetched options:', options);
       setBdcs(options.bdcs.map(o => o.bdc));
       setBorrowers(options.borrowers.map(o => o.borrower));
     }).catch(err => {
@@ -40,13 +45,81 @@ export default function DashboardPage() {
   }, [bdc, borrower]);
 
   return (
-    <Container maxWidth={false}>
-      <Box sx={{ mt: 4 }}>
-        <Typography variant="h5" gutterBottom>
-          BDC Portfolio & Borrower Dashboard
-        </Typography>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+      {/* Header */}
+      <Box 
+        sx={{ 
+          bgcolor: 'background.paper', 
+          borderBottom: '1px solid',
+          borderColor: 'divider',
+          py: 2.5,
+          px: 4
+        }}
+      >
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Box>
+            <Stack direction="row" alignItems="center" spacing={1.5}>
+              <Box 
+                sx={{ 
+                  width: 8, 
+                  height: 8, 
+                  borderRadius: '50%', 
+                  bgcolor: 'secondary.main' 
+                }} 
+              />
+              <Typography variant="h5" sx={{ color: 'text.primary' }}>
+                BDC Portfolio Analytics
+              </Typography>
+            </Stack>
+            <Typography variant="body2" sx={{ color: 'text.secondary', ml: 3.5 }}>
+              Research & Data Intelligence Platform
+            </Typography>
+          </Box>
 
-        <Box sx={{ mb: 3 }}>
+          {!loading && rows.length > 0 && (
+            <Button
+              variant="outlined"
+              startIcon={<DownloadIcon />}
+              onClick={() =>
+                exportPortfolioToExcel(
+                  rows,
+                  `bdc_portfolio_${bdc}_${borrower}.xlsx`
+                )
+              }
+              sx={{ height: 40 }}
+            >
+              Export Data
+            </Button>
+          )}
+        </Stack>
+      </Box>
+
+      {/* Main Content */}
+      <Container maxWidth={false} sx={{ py: 4, px: 4 }}>
+        {/* Filters Section */}
+        <Box 
+          sx={{ 
+            bgcolor: 'background.paper',
+            p: 3,
+            borderRadius: 2,
+            mb: 3,
+            border: '1px solid',
+            borderColor: 'divider'
+          }}
+        >
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
+            <Box 
+              sx={{ 
+                width: 3, 
+                height: 16, 
+                bgcolor: 'primary.main',
+                borderRadius: 1
+              }} 
+            />
+            <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Filter Criteria
+            </Typography>
+          </Stack>
           <FiltersBar
             bdcs={bdcs}
             borrowers={borrowers}
@@ -57,12 +130,57 @@ export default function DashboardPage() {
           />
         </Box>
 
-        {loading ? (
-          <CircularProgress />
-        ) : (
-          <PortfolioTable rows={rows} />
-        )}
-      </Box>
-    </Container>
+        {/* Results Section */}
+        <Box 
+          sx={{ 
+            bgcolor: 'background.paper',
+            borderRadius: 2,
+            border: '1px solid',
+            borderColor: 'divider',
+            overflow: 'hidden'
+          }}
+        >
+          {/* Results Header */}
+          <Box sx={{ px: 3, py: 2.5, borderBottom: '1px solid', borderColor: 'divider', bgcolor: 'info.light' }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Typography variant="body2" sx={{ color: 'info.main', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Portfolio Data
+              </Typography>
+              <Box sx={{ 
+                bgcolor: 'background.paper', 
+                px: 2, 
+                py: 0.5, 
+                borderRadius: 1,
+                border: '1px solid',
+                borderColor: 'divider'
+              }}>
+                <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 500 }}>
+                  {loading ? 'Loading...' : `${rows.length} ${rows.length === 1 ? 'Record' : 'Records'}`}
+                </Typography>
+              </Box>
+            </Stack>
+          </Box>
+
+          {/* Table Content */}
+          {loading ? (
+            <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+              <CircularProgress />
+            </Box>
+          ) : rows.length === 0 ? (
+            <Box sx={{ py: 8, textAlign: 'center' }}>
+              <Typography variant="body1" sx={{ color: 'text.secondary' }}>
+                No portfolio data found matching the selected criteria.
+              </Typography>
+            </Box>
+          ) : (
+            <PortfolioTable 
+              rows={rows}
+              onBdcClick={(bdcValue) => setBdc(bdcValue)}
+              onBorrowerClick={(borrowerValue) => setBorrower(borrowerValue)}
+            />
+          )}
+        </Box>
+      </Container>
+    </Box>
   );
 }
