@@ -24,16 +24,21 @@ export default function PortfolioTable({ rows, onBdcClick, onBorrowerClick }: Po
         <TableHead>
           <TableRow>
             {[
-              "BDC Name",
-              "Borrower Name",
-              "Co-Borrower",
-              "Description",
-              "Sector",
+              "Direct Lender",
+              "Lead/Primary Borrower",
+              "Additional Borrower",
+              "Business Description",
+              "SIG/NAICS",
               "Instrument Type",
-              "Instrument Description",
-              "Deal Size",
-              "Investment Date",
-              "Maturity Date",
+              "Seniority Ranking",
+              "Secured/Subordinated",
+              "BDC Coupon Rate",
+              "Basis",
+              "Floor",
+              "Margin (bps)",
+              "Fair Value",
+              "Pricing Date",
+              "Maturity",
             ].map((h) => (
               <TableCell key={h} sx={{ py: 2.5 }}>{h}</TableCell>
             ))}
@@ -61,12 +66,11 @@ export default function PortfolioTable({ rows, onBdcClick, onBorrowerClick }: Po
                   cursor: 'pointer',
                   '&:hover': {
                     color: 'secondary.main',
-                    // textDecoration: 'underline'
                   }
                 }}
                 onClick={() => onBdcClick?.(r.bdc)}
               >
-                {r.bdcName}
+                {r.directLender}
               </TableCell>
               <TableCell 
                 sx={{ 
@@ -75,21 +79,25 @@ export default function PortfolioTable({ rows, onBdcClick, onBorrowerClick }: Po
                   cursor: 'pointer',
                   '&:hover': {
                     color: 'primary.main',
-                    // textDecoration: 'underline'
                   }
                 }}
                 onClick={() => onBorrowerClick?.(r.borrower)}
               >
-                {r.borrowerName}
+                {r.leadPrimaryBorrower}
               </TableCell>
-              <TableCell sx={{ py: 2.5, color: 'text.secondary' }}>{r.coBorrower}</TableCell>
-              <TableCell sx={{ py: 2.5, maxWidth: 300 }}>{r.description}</TableCell>
-                <TableCell sx={{ py: 2.5, fontWeight: 500 }}>{r.sector}</TableCell>
+              <TableCell sx={{ py: 2.5, color: 'text.secondary' }}>{r.additionalBorrower}</TableCell>
+              <TableCell sx={{ py: 2.5, maxWidth: 300 }}>{r.businessDescription}</TableCell>
+              <TableCell sx={{ py: 2.5, fontWeight: 500 }}>{r.sigNaics}</TableCell>
               <TableCell sx={{ py: 2.5 }}>{r.instrumentType}</TableCell>
-              <TableCell sx={{ py: 2.5, color: 'text.secondary', fontSize: '0.813rem' }}>{r.instrumentDesc}</TableCell>
-              <TableCell sx={{ py: 2.5, fontWeight: 600, color: 'secondary.main' }}>{r.dealSize}</TableCell>
-              <TableCell sx={{ py: 2.5 }}>{r.investDate}</TableCell>
-              <TableCell sx={{ py: 2.5 }}>{r.maturityDate}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.seniorityRanking}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.securedSubordinated}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.bdcCouponRate}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.basis}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.floor}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.margin}</TableCell>
+              <TableCell sx={{ py: 2.5, fontWeight: 600, color: 'secondary.main' }}>{r.fairValue}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.pricingDate}</TableCell>
+              <TableCell sx={{ py: 2.5 }}>{r.maturityType}</TableCell>
             </TableRow>
           ))}
         </TableBody>

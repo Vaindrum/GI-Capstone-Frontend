@@ -11,6 +11,7 @@ import { exportPortfolioToExcel } from "@/lib/exportExcel";
 
 
 export default function DashboardPage() {
+  const [mounted, setMounted] = useState(false);
   const [bdc, setBdc] = useState("ALL");
   const [borrower, setBorrower] = useState("ALL");
   const [rows, setRows] = useState<PortfolioRecord[]>([]);
@@ -18,8 +19,14 @@ export default function DashboardPage() {
   const [borrowers, setBorrowers] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
 
+  // Ensure component only renders after client-side hydration
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // Fetch filter options on mount
   useEffect(() => {
+    if (!mounted) return;
     fetchOptions().then((options) => {
       console.log('Fetched options:', options);
       setBdcs(options.bdcs.map(o => o.bdc));
@@ -31,6 +38,8 @@ export default function DashboardPage() {
 
   // Fetch portfolio data when filters change
   useEffect(() => {
+    if (!mounted) return;
+    
     setLoading(true);
     const bdcParam = bdc !== "ALL" ? bdc : undefined;
     const borrowerParam = borrower !== "ALL" ? borrower : undefined;
@@ -42,7 +51,22 @@ export default function DashboardPage() {
       console.error('Failed to fetch portfolio:', err);
       setLoading(false);
     });
-  }, [bdc, borrower]);
+  }, [bdc, borrower, mounted]);
+
+  // Prevent hydration mismatch by not rendering until mounted
+  if (!mounted) {
+    return (
+      <Box sx={{ 
+        minHeight: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        bgcolor: 'background.default'
+      }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>

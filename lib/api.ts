@@ -1,17 +1,33 @@
 export type PortfolioRecord = {
+  // Identifiers for filtering
   bdc: string;
-  bdcName: string;
   borrower: string;
-  borrowerName: string;
-  coBorrower: string;
-  description: string;
-  instrumentType: string;
-  instrumentClass: string;
-  instrumentDesc: string;
-  sector: string;
-  dealSize: string;
-  investDate: string;
-  maturityDate: string;
+  
+  // Full extracted fields from BDC filings
+  directLender: string;                // BDC Name
+  leadPrimaryBorrower: string;         // Primary Borrower Name
+  additionalBorrower: string;          // Co-borrowers
+  businessDescription: string;         // Business Description
+  sigNaics: string;                    // Industry/Sector (SIG/NAICS)
+  pricingDate: string;                 // Acquisition/Investment Date
+  instrumentType: string;              // Term Loan, Revolver, Bond, Equity, etc.
+  seniorityRanking: string;            // First Lien, Second Lien, etc.
+  securedSubordinated: string;         // Secured, Unsecured, Subordinated
+  bdcCouponRate: string;               // Fixed or Floating
+  basis: string;                       // SOFR, LIBOR, Prime, etc.
+  floor: string;                       // Interest rate floor
+  margin: string;                      // Margin in basis points
+  pikMargin: string;                   // PIK margin in basis points
+  cashRate: string;                    // Cash rate percentage
+  impliedCoupon: string;               // Total implied coupon
+  maturityType: string;                // Maturity date
+  currencyType: string;                // USD, EUR, GBP, etc.
+  principalType: string;               // Principal amount
+  amortisedCost: string;               // Amortized cost
+  fairValue: string;                   // Fair value
+  reportDate: string;                  // Report quarter end date
+  reportType: string;                  // 10-Q, 10-K, etc.
+  source: string;                      // SEC filing URL
 };
 
 export type PortfolioOptions = {
