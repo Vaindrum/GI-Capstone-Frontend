@@ -19,28 +19,15 @@ export default function PortfolioTable({ rows }: { rows: PortfolioRecord[] }) {
           <TableRow>
             {[
               "BDC Name",
-              "Borrower (BDC)",
-              "Additional Borrowers",
-              "Business Description",
-              "Industry",
-              "Instrument",
-              "Coupon Type",
-              "Base Rate",
-              "Floor",
-              "Margin (bps)",
-              "PIK",
-              "Cash Rate",
-              "Implied Coupon",
-              "Currency",
-              "Shares/Units",
-              "Principal",
-              "Amortised Cost",
-              "Fair Value",
-              "Acquisition Date",
-              "Maturity",
-              "Quarter End",
-              "SEC Filing Type",
-              "Report",
+              "Borrower Name",
+              "Co-Borrower",
+              "Description",
+              "Sector",
+              "Instrument Type",
+              "Instrument Description",
+              "Deal Size",
+              "Investment Date",
+              "Maturity Date",
             ].map((h) => (
               <TableCell key={h}>{h}</TableCell>
             ))}
@@ -50,33 +37,16 @@ export default function PortfolioTable({ rows }: { rows: PortfolioRecord[] }) {
         <TableBody>
           {rows.map((r, i) => (
             <TableRow key={i}>
-              <TableCell>{r.bdc_name}</TableCell>
-              <TableCell>{r.borrower_bdc}</TableCell>
-              <TableCell>{r.additional_borrowers}</TableCell>
-              <TableCell>{r.business_description}</TableCell>
-              <TableCell>{r.industry}</TableCell>
-              <TableCell>{r.instrument_description}</TableCell>
-              <TableCell>{r.coupon_type}</TableCell>
-              <TableCell>{r.base_rate}</TableCell>
-              <TableCell>{r.floor}</TableCell>
-              <TableCell>{r.margin_bps}</TableCell>
-              <TableCell>{r.pik ? "Yes" : "No"}</TableCell>
-              <TableCell>{r.cash_rate}%</TableCell>
-              <TableCell>{r.implied_coupon}%</TableCell>
-              <TableCell>{r.base_currency}</TableCell>
-              <TableCell>{r.shares_units.toLocaleString()}</TableCell>
-              <TableCell>{r.principal.toLocaleString()}</TableCell>
-              <TableCell>{r.amortised_cost.toLocaleString()}</TableCell>
-              <TableCell>{r.fair_value.toLocaleString()}</TableCell>
-              <TableCell>{r.acquisition_date}</TableCell>
-              <TableCell>{r.maturity}</TableCell>
-              <TableCell>{r.quarter_end}</TableCell>
-              <TableCell>{r.sec_filing_type}</TableCell>
-              <TableCell>
-                <Link href={r.report_link} target="_blank">
-                  Link
-                </Link>
-              </TableCell>
+              <TableCell>{r.bdcName}</TableCell>
+              <TableCell>{r.borrowerName}</TableCell>
+              <TableCell>{r.coBorrower}</TableCell>
+              <TableCell>{r.description}</TableCell>
+              <TableCell>{r.sector}</TableCell>
+              <TableCell>{r.instrumentType}</TableCell>
+              <TableCell>{r.instrumentDesc}</TableCell>
+              <TableCell>{r.dealSize}</TableCell>
+              <TableCell>{r.investDate}</TableCell>
+              <TableCell>{r.maturityDate}</TableCell>
             </TableRow>
           ))}
         </TableBody>

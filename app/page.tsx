@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Container, Typography, Box, CircularProgress } from "@mui/material";
 import FiltersBar from "@/components/FiltersBar";
 import PortfolioTable from "@/components/PortfolioTable";
-import { fetchPortfolio, PortfolioRecord } from "@/lib/api";
+import { fetchPortfolio, fetchOptions, PortfolioRecord } from "@/lib/api";
 
 export default function DashboardPage() {
   const [bdc, setBdc] = useState("ALL");
@@ -14,12 +14,27 @@ export default function DashboardPage() {
   const [borrowers, setBorrowers] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
 
+  // Fetch filter options on mount
+  useEffect(() => {
+    fetchOptions().then((options) => {
+      setBdcs(options.bdcs.map(o => o.bdc));
+      setBorrowers(options.borrowers.map(o => o.borrower));
+    }).catch(err => {
+      console.error('Failed to fetch options:', err);
+    });
+  }, []);
+
+  // Fetch portfolio data when filters change
   useEffect(() => {
     setLoading(true);
-    fetchPortfolio(bdc, borrower).then((res) => {
+    const bdcParam = bdc !== "ALL" ? bdc : undefined;
+    const borrowerParam = borrower !== "ALL" ? borrower : undefined;
+    
+    fetchPortfolio(bdcParam, borrowerParam).then((res) => {
       setRows(res.data);
-      setBdcs(res.filters.bdcs);
-      setBorrowers(res.filters.borrowers);
+      setLoading(false);
+    }).catch(err => {
+      console.error('Failed to fetch portfolio:', err);
       setLoading(false);
     });
   }, [bdc, borrower]);

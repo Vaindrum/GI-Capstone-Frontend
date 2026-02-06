@@ -1,7 +1,4 @@
-"use client";
-
-import { ThemeProvider, CssBaseline } from "@mui/material";
-import theme from "@/theme/theme";
+import ThemeRegistry from "@/components/ThemeRegistry";
 
 export default function RootLayout({
   children,
@@ -11,10 +8,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
+        <ThemeRegistry>
           {children}
-        </ThemeProvider>
+        </ThemeRegistry>
       </body>
     </html>
   );
